@@ -3,6 +3,9 @@
 build/
 out/
 
+# Extra folders not part of this project
+/gui/
+
 # IntelliJ IDEA
 .idea/
 *.iml
