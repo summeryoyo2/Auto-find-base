@@ -1,0 +1,32 @@
+# Gradle
+.gradle/
+build/
+out/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# VS Code
+.vscode/
+
+# Fabric Loom cache
+.loom/
+remappedSrc/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Config (player-specific, don't share)
+run/
+
+# Logs
+*.log
