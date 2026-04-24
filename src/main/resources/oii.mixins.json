@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "com.zerooii.oii.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "MinecraftClientMixin",
+    "KeyboardInvoker",
+    "MouseInvoker"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

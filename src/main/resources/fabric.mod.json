@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "oii",
+  "version": "${version}",
+  "name": "0ii",
+  "description": "Client-side utility mod.",
+  "authors": ["0ii"],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/oii/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.zerooii.oii.OiiClient"
+    ],
+    "modmenu": [
+      "com.zerooii.oii.config.ModMenuIntegration"
+    ]
+  },
+  "mixins": ["oii.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "minecraft": "~1.21.10",
+    "java": ">=21",
+    "modmenu": ">=16.0.0",
+    "cloth-config": ">=20.0.0"
+  }
+}
