@@ -27,11 +27,12 @@ public class ModeSelectScreen extends Screen {
     private float hoverBuilderV2Anim = 0f;
     private float hoverBuilderV3Anim = 0f;
     private float hoverFindBaseAnim = 0f;
+    private float hoverFindBaseV2Anim = 0f;
     private float hoverDoneAnim = 0f;
 
     // Layout constants
     private static final int PANEL_WIDTH = 280;
-    private static final int PANEL_HEIGHT = 320;
+    private static final int PANEL_HEIGHT = 370;
     private static final int CARD_HEIGHT = 44;
     private static final int CARD_MARGIN = 6;
     private static final int DONE_HEIGHT = 26;
@@ -52,7 +53,6 @@ public class ModeSelectScreen extends Screen {
     private static final int DONE_BG = 0xFF1E1E32;
     private static final int DONE_HOVER = 0xFF2E2E4A;
     private static final int TITLE_GRADIENT_START = 0xFFD06AFF;
-    private static final int PANEL_BORDER_ACCENT = 0xFF2A2A40;
 
     public ModeSelectScreen(Screen parent) {
         super(Text.literal("Auto find base by 0ii"));
@@ -101,7 +101,7 @@ public class ModeSelectScreen extends Screen {
         ctx.drawText(tr, titleName, titleStartX + tr.getWidth(titleText + titleBy), titleY, TITLE_GRADIENT_START, true);
 
         // Version badge
-        String versionText = "v1.7.2";
+        String versionText = "v1.8.0";
         int versionX = titleStartX + fullTitleWidth + 4;
         ctx.fill(versionX - 1, titleY - 1, versionX + tr.getWidth(versionText) + 3, titleY + 10, ACCENT_SECONDARY);
         ctx.drawText(tr, versionText, versionX + 1, titleY, TEXT_PRIMARY, false);
@@ -143,17 +143,26 @@ public class ModeSelectScreen extends Screen {
             "Builder v3", "Auto-walk + Auto-place + Auto-correct",
             "\u25A3", b3Active, hoverBuilderV3Anim);
 
-        // 4) Find Base
+        // 4) Find Base v1
         int y4 = y3 + CARD_HEIGHT + 6;
         boolean fbActive = currentMode == GameMode.FIND_BASE;
         boolean fbHover = isInRect(mouseX, mouseY, cardX, y4, cardW, CARD_HEIGHT);
         hoverFindBaseAnim = lerp(hoverFindBaseAnim, fbHover ? 1f : 0f, delta * 0.3f);
         drawModeCard(ctx, tr, cardX, y4, cardW, CARD_HEIGHT,
-            "Find Base v1", "Auto-walk + Auto-mine + base Scanner",
+            "Find Base v1", "Auto-walk + Auto-mine + Scanner",
             "\u25C8", fbActive, hoverFindBaseAnim);
 
+        // 5) Find Base v2
+        int y5 = y4 + CARD_HEIGHT + 6;
+        boolean fb2Active = currentMode == GameMode.FIND_BASE_V2;
+        boolean fb2Hover = isInRect(mouseX, mouseY, cardX, y5, cardW, CARD_HEIGHT);
+        hoverFindBaseV2Anim = lerp(hoverFindBaseV2Anim, fb2Hover ? 1f : 0f, delta * 0.3f);
+        drawModeCard(ctx, tr, cardX, y5, cardW, CARD_HEIGHT,
+            "Find Base v2", "Scanner + Lava/Hole Avoidance",
+            "\u2666", fb2Active, hoverFindBaseV2Anim);
+
         // Active status
-        int statusY = y4 + CARD_HEIGHT + 12;
+        int statusY = y5 + CARD_HEIGHT + 12;
         String statusLabel = "Active: ";
         String statusMode = currentMode.getDisplayName();
         int statusTotalWidth = tr.getWidth(statusLabel) + tr.getWidth(statusMode);
@@ -270,7 +279,7 @@ public class ModeSelectScreen extends Screen {
             return true;
         }
 
-        // Find Base
+        // Find Base v1
         int y4 = y3 + CARD_HEIGHT + 6;
         if (isInRect((int) mouseX, (int) mouseY, cardX, y4, cardW, CARD_HEIGHT)) {
             config.setActiveMode(GameMode.FIND_BASE);
@@ -278,8 +287,16 @@ public class ModeSelectScreen extends Screen {
             return true;
         }
 
+        // Find Base v2
+        int y5 = y4 + CARD_HEIGHT + 6;
+        if (isInRect((int) mouseX, (int) mouseY, cardX, y5, cardW, CARD_HEIGHT)) {
+            config.setActiveMode(GameMode.FIND_BASE_V2);
+            OiiClient.onModeChange(GameMode.FIND_BASE_V2);
+            return true;
+        }
+
         // Done button
-        int statusY = y4 + CARD_HEIGHT + 12;
+        int statusY = y5 + CARD_HEIGHT + 12;
         int doneY = statusY + 18;
         if (isInRect((int) mouseX, (int) mouseY, cardX, doneY, cardW, DONE_HEIGHT)) {
             close();

@@ -22,9 +22,18 @@ public class AutoMover {
 
     private static boolean enabled = false;
     private static boolean isWalking = false;
+    private static boolean paused = false;
 
     public static boolean isEnabled() {
         return enabled;
+    }
+
+    public static void setPaused(boolean value) {
+        paused = value;
+        if (paused) {
+            MinecraftClient client = MinecraftClient.getInstance();
+            if (client != null) stop(client);
+        }
     }
 
     public static void toggle() {
@@ -48,7 +57,7 @@ public class AutoMover {
      * Simulates holding W by invoking the GLFW keyboard callback.
      */
     public static void tick(MinecraftClient client) {
-        if (!enabled) return;
+        if (!enabled || paused) return;
         if (client.player == null) return;
 
         // Don't walk if a screen is open (e.g., inventory, chat, pause menu)

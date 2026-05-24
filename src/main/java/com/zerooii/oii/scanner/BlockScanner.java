@@ -7,6 +7,8 @@ import com.zerooii.oii.render.BlockAlertToast;
 import net.minecraft.block.*;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.world.ClientWorld;
+import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.ChunkPos;
 
@@ -190,6 +192,20 @@ public class BlockScanner {
             toastCooldown = TOAST_COOLDOWN_TICKS;
             String blockName = getBlockDisplayName(category);
             BlockAlertToast.showBlockFound(blockName, pos, state.getBlock());
+        }
+
+        // Send chat message for container blocks (chest, barrel, shulker)
+        if (CONTAINER_CATEGORIES.contains(category) && client.player != null) {
+            String blockName = getBlockDisplayName(category);
+            client.player.sendMessage(
+                Text.literal("[0ii] ").formatted(Formatting.LIGHT_PURPLE)
+                    .append(Text.literal("Found ! ").formatted(Formatting.GREEN))
+                    .append(Text.literal(blockName).formatted(Formatting.GOLD))
+                    .append(Text.literal(", at pos ").formatted(Formatting.GRAY))
+                    .append(Text.literal(pos.getX() + ", " + pos.getY() + ", " + pos.getZ())
+                        .formatted(Formatting.YELLOW)),
+                false
+            );
         }
 
         // Proximity-based base detection: only trigger for container blocks

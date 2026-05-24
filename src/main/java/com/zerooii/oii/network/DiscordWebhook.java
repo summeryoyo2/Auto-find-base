@@ -63,7 +63,7 @@ public class DiscordWebhook {
         sb.append("{\"name\": \"Server\", \"value\": \"").append(esc(serverName))
           .append("\", \"inline\": true}");
         sb.append("],");
-        sb.append("\"footer\": {\"text\": \"0ii v1.7.2\"}");
+        sb.append("\"footer\": {\"text\": \"0ii v1.8.0\"}");
         sb.append("}]}");
         return sb.toString();
     }

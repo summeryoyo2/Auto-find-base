@@ -3,6 +3,7 @@ package com.zerooii.oii;
 import com.zerooii.oii.action.AutoCorrector;
 import com.zerooii.oii.action.AutoMiner;
 import com.zerooii.oii.action.AutoMover;
+import com.zerooii.oii.action.SmartAvoider;
 import com.zerooii.oii.action.AutoPlacer;
 import com.zerooii.oii.config.OiiConfig;
 import com.zerooii.oii.gui.ModeSelectScreen;
@@ -22,7 +23,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * 0ii v1.7.2 - Main client mod initializer.
+ * 0ii v1.8.0 - Main client mod initializer.
  *
  * Two modes (both include auto-walk + auto-mine):
  * - Builder: Just auto-walk + auto-mine
@@ -88,7 +89,7 @@ public class OiiClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        LOGGER.info("[0ii] Initializing v1.7.2...");
+        LOGGER.info("[0ii] Initializing v1.8.0...");
 
         // Load config
         OiiConfig.getInstance();
@@ -129,6 +130,8 @@ public class OiiClient implements ClientModInitializer {
                     // Enable auto-correct in Builder v2 & v3
                     AutoCorrector.setEnabled(
                         activeMode == GameMode.BUILDER_V2 || activeMode == GameMode.BUILDER_V3);
+                    // Enable smart avoider in Find Base v2
+                    SmartAvoider.setEnabled(activeMode == GameMode.FIND_BASE_V2);
                     // Reset playtime when toggling ON
                     playtimeTicks = 0;
                 } else {
@@ -136,6 +139,7 @@ public class OiiClient implements ClientModInitializer {
                     AutoMiner.setEnabled(false);
                     AutoPlacer.setEnabled(false);
                     AutoCorrector.setEnabled(false);
+                    SmartAvoider.setEnabled(false);
                     // Playtime stops counting (frozen at current value)
                 }
 
@@ -167,11 +171,16 @@ public class OiiClient implements ClientModInitializer {
                 // Increment playtime
                 playtimeTicks++;
 
-                // All modes do auto-walk
-                AutoMover.tick(client);
-
                 OiiConfig config = OiiConfig.getInstance();
                 GameMode activeMode = config.getActiveMode();
+
+                // Smart Avoider for Find Base v2
+                if (activeMode == GameMode.FIND_BASE_V2) {
+                    SmartAvoider.tick(client);
+                }
+
+                // All modes do auto-walk
+                AutoMover.tick(client);
 
                 // v3 uses auto-place, others use auto-mine
                 if (activeMode == GameMode.BUILDER_V3) {
@@ -186,7 +195,7 @@ public class OiiClient implements ClientModInitializer {
                 }
 
                 // Find Base mode additionally scans for blocks
-                if (activeMode == GameMode.FIND_BASE) {
+                if (activeMode == GameMode.FIND_BASE || activeMode == GameMode.FIND_BASE_V2) {
                     blockScanner.tick(client);
                 }
             }
@@ -203,12 +212,13 @@ public class OiiClient implements ClientModInitializer {
                 AutoMiner.setEnabled(false);
                 AutoPlacer.setEnabled(false);
                 AutoCorrector.setEnabled(false);
+                SmartAvoider.setEnabled(false);
                 blockScanner.reset();
                 playtimeTicks = 0;
                 LOGGER.info("[0ii] Disconnected - reset all.");
             }
         );
 
-        LOGGER.info("[0ii] v1.6.3 Ready! H=Toggle, \\=Mode Select");
+        LOGGER.info("[0ii] v1.8.0 Ready! H=Toggle, \\=Mode Select");
     }
 }
